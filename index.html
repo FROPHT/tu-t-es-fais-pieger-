@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Alerte Sécurité</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#1a1a1a;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+  }
+  .overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation: fadein 0.3s ease-in;
+  }
+  @keyframes fadein {
+    from { opacity:0; }
+    to { opacity:1; }
+  }
+  .alert-box {
+    background:#d10000;
+    color:#fff;
+    padding:50px 60px;
+    border-radius:12px;
+    text-align:center;
+    max-width:600px;
+    box-shadow: 0 0 60px rgba(255,0,0,0.8);
+    animation: pulse 1s infinite;
+    border: 4px solid #fff;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+  .alert-box .icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+  }
+  .alert-box h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .alert-box p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+  .alert-box .sub {
+    font-size: 15px;
+    opacity: 0.9;
+  }
+  button {
+    margin-top: 20px;
+    background: #fff;
+    color: #d10000;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #f0f0f0;
+  }
+</style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="alert-box">
+      <div class="icon">⚠️</div>
+      <h1>Tu t'es fait piéger !</h1>
+      <p>Tu viens de cliquer sur un lien issu d'une simulation de phishing.</p>
+      <p class="sub">En situation réelle, ce clic aurait pu compromettre ton compte ou ton poste de travail. Reste vigilant face aux emails suspects : vérifie l'expéditeur, les liens, et signale tout doute à ton service informatique.</p>
+      <button onclick="window.location.reload()">J'ai compris</button>
+    </div>
+  </div>
+</body>
+</html>
